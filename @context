@@ -1,0 +1,137 @@
+# Project Context – Aplikasi Manajemen Terpadu
+## Nama Aplikasi: **Worklynx**
+
+---
+
+## 1. Deskripsi Umum
+**Worklynx** adalah aplikasi web manajemen terpadu yang menggabungkan:
+- Platform manajemen kerja (task, project, calendar, kanban)
+- Manajemen data terpusat berbasis NAS
+- Manajemen katalog (material & supplier)
+
+Aplikasi ini dirancang untuk meningkatkan produktivitas tim, sentralisasi data, dan pengelolaan katalog bisnis dalam satu platform yang modern, ringan, dan mobile responsive.
+
+---
+
+## 2. Teknologi yang Digunakan
+
+### Frontend
+- **Framework**: Next.js
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Design Reference**:  
+  https://dribbble.com/shots/26133805-Todolux-Productivity-Web-App
+- **Responsive**: Mobile-first, tablet & desktop friendly
+
+### Backend / CMS
+- **Headless CMS**: Strapi
+- Semua data aplikasi disimpan dan dikelola melalui Strapi Content Types
+
+### Authentication
+- **SSO Login & Register** menggunakan Google (OAuth 2.0)
+- User management terintegrasi dengan Strapi
+
+### Integration
+- **Google Calendar API** (sinkronisasi kalender)
+- **NAS** untuk data management (file storage & metadata)
+
+---
+
+## 3. Struktur Menu & Fitur
+
+### Menu 1: Platform Manajemen Kerja
+Fitur utama menyerupai ClickUp / Productivity Tool:
+
+#### 1. Dashboard
+- Ringkasan task & project
+- Statistik pekerjaan
+- Upcoming deadlines
+- Activity summary
+
+#### 2. Work Management
+- Project management
+- Task CRUD
+- Assignment user
+- Priority & status
+- Due date & reminder
+
+#### 3. Kanban Board
+- View task dalam kolom status
+- Drag & drop task
+- Sinkron dengan data task di Strapi
+
+#### 4. Calendar
+- Kalender internal aplikasi
+- Sinkronisasi dua arah dengan **Google Calendar**
+- Menampilkan task & event
+
+---
+
+### Menu 2: Data Management (NAS Integration)
+- Manajemen data & file yang tersimpan di NAS
+- Metadata file disimpan di Strapi
+- Fitur:
+  - Upload & download file
+  - Folder structure
+  - File preview (jika memungkinkan)
+  - Akses berbasis role
+
+---
+
+### Menu 3: Catalog Management
+Manajemen data katalog bisnis:
+
+#### Entity:
+- **Material**
+- **Supplier**
+
+#### Fitur:
+- CRUD Catalog
+- Relasi Material ↔ Supplier
+- Search & filter data
+- Pagination
+- Status aktif / non-aktif
+
+---
+
+## 4. User & Role
+- User login via **Google SSO**
+- Role dikelola di Strapi:
+  - Admin
+  - Manager
+  - Staff / User
+- Akses menu & data berdasarkan role
+
+---
+
+## 5. UI / UX Guidelines
+- Clean, modern, dan minimalis
+- Soft color palette
+- Card-based layout
+- Clear hierarchy (headline, content, action)
+- Konsisten dengan design reference (Todolux – Dribbble)
+
+---
+
+## 6. Arsitektur Data (High Level)
+- Next.js sebagai frontend client
+- Strapi sebagai API & data source
+- NAS sebagai storage file
+- Google OAuth & Calendar API sebagai external service
+
+---
+
+## 7. Tujuan Aplikasi
+- Menyatukan manajemen kerja, data, dan katalog dalam satu platform
+- Mengurangi penggunaan banyak tools terpisah
+- Mendukung kolaborasi tim yang efisien
+- Skalabel untuk kebutuhan enterprise/internal company
+
+---
+
+## 8. Catatan Tambahan
+- Semua endpoint data berasal dari Strapi
+- Frontend bersifat headless (consume API)
+
+---
+
