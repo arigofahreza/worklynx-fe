@@ -119,7 +119,7 @@ export default function OnboardingPage() {
               Welcome to WorkLynx! 👋
             </h1>
             <p className="text-gray-600">
-              Let's set up your profile to get you started
+              Let&apos;s set up your profile to get you started
             </p>
           </div>
 

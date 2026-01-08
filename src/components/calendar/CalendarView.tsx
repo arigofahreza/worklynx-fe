@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import {
   ChevronLeft,
   ChevronRight,
@@ -455,12 +456,12 @@ export default function CalendarView() {
               We recently updated the app to integrate with Google Calendar. 
               You need to re-authenticate to allow calendar access.
             </p>
-            <a
+            <Link
               href="/api/auth/signout"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-lg hover:shadow-lg transition-all font-medium"
             >
               Sign Out & Re-authenticate
-            </a>
+            </Link>
           </div>
         ) : !isGoogleInitialized ? (
           <div className="text-center py-12">
